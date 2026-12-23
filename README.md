@@ -158,17 +158,30 @@ Document 3–5 genuine development activities here. For each activity, explain:
 
 Do not claim activities that you did not actually perform.
 
-## Screenshots and Demo
+## Screenshots
 
-Add screenshots of the working application here.
+### Student Authentication
+![Student Sign In](screenshots/student-sign-in.png)
+![Student Registration](screenshots/student-registration.png)
 
-- Student interface: `Add screenshot`
-- Administrator interface: `Add screenshot`
-- Complaint workflow: `Add screenshot`
+### Student Workspace
+![Student Dashboard](screenshots/student-dashboard.png)
+![Student Complaints](screenshots/student-complaints.png)
+![Complaint Form](screenshots/complaint-form.png)
+![Complaint Category](screenshots/complaint-category.png)
 
-**Live Demo:** Add your deployed application URL.
+### Administrator Workspace
+![Admin Sign In](screenshots/admin-sign-in.png)
+![Admin Dashboard](screenshots/admin-dashboard.png)
+![Admin Complaints](screenshots/admin-complaints.png)
+![Complaint Details](screenshots/complaint-details.png)
+![Admin Management Update](screenshots/admin-management-update.png)
 
-**GitHub Repository:** Add your public repository URL.
+## Demo
+
+**Live Demo:** Pending deployment.
+
+**GitHub Repository:** https://github.com/simran21122/CampusFix
 
 ## Known Limitations
 
