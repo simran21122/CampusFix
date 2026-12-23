@@ -309,6 +309,16 @@ https://github.com/simran21122/CampusFix
 **Live Demo:**  
 https://campusfix-seven-xi.vercel.app/
 
+
+## Demo Credentials
+
+**Admin Login**
+- Email: admin@campusfix.com
+- Password: CampusFixAdmin@2026
+
+**Student Login**
+- Register a new account using the Student Registration page.
+
 ## Known Limitations
 
 - Automated backend tests are not currently configured.
