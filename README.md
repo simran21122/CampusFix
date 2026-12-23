@@ -306,15 +306,15 @@ Code0, the VS Code extension, was used during the development and review of Camp
 **GitHub Repository:**  
 https://github.com/simran21122/CampusFix
 
-**Live Demo:** Pending deployment.
+**Live Demo:**  
+https://campusfix-seven-xi.vercel.app/
 
-## Known Limitations and Future Improvements
+## Known Limitations
 
-- Automated backend test coverage is not currently configured.
+- Automated backend tests are not currently configured.
 - JWT tokens are stored in browser local storage.
-- Production deployment and HTTPS configuration remain to be completed.
-- Additional security improvements, such as authentication rate limiting and stronger session management, can be considered before production use.
-- API documentation and expanded automated testing can be added in future iterations.
+- Additional security improvements and automated testing can be considered in future iterations.
+
 
 ## Author
 
