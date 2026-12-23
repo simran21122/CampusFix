@@ -1,6 +1,6 @@
 # CampusFix
 
-CampusFix is a MERN-stack campus issue-management application designed to help students report campus problems and allow administrators to manage and track submitted complaints through a centralized workspace.
+CampusFix is a MERN-stack campus issue-management application designed to help students report campus problems and allow administrators to manage, track, and resolve submitted complaints through a centralized workspace.
 
 ## Features
 
@@ -9,11 +9,14 @@ CampusFix is a MERN-stack campus issue-management application designed to help s
 - Submit campus complaints.
 - View complaints associated with their account.
 - Track complaint status and updates.
+- View complaint details.
 
 ### Administrator
 - Dedicated administrator login.
 - View complaints submitted by students.
 - Manage complaint details and status.
+- Assign maintenance staff.
+- Add administrative remarks and resolution notes.
 - Access a centralized complaint-management workspace.
 
 ### Security and Authorization
@@ -22,6 +25,8 @@ CampusFix is a MERN-stack campus issue-management application designed to help s
 - Public registration creates student accounts only.
 - Administrator accounts are provisioned through an explicit server-side operation.
 - Students can access only complaints associated with their accounts.
+- Password hashing using bcrypt.
+- JWT-based authentication.
 
 ## Technology Stack
 
@@ -30,7 +35,10 @@ CampusFix is a MERN-stack campus issue-management application designed to help s
 | Frontend | React.js |
 | Backend | Node.js, Express.js |
 | Database | MongoDB |
-| Authentication | JWT |
+| Authentication | JSON Web Tokens (JWT), bcrypt |
+| Styling | Tailwind CSS |
+| API Communication | Axios |
+| Build Tool | Vite |
 | Package Manager | npm |
 
 ## Project Structure
@@ -48,10 +56,22 @@ CampusFix/
 │   ├── package.json
 │   └── server.js
 ├── frontend/
-│   ├── src/
 │   ├── public/
+│   ├── src/
 │   ├── package.json
 │   └── vite.config.js
+├── screenshots/
+│   ├── admin-complaints.png
+│   ├── admin-dashboard.png
+│   ├── admin-management-update.png
+│   ├── admin-sign-in.png
+│   ├── complaint-category.png
+│   ├── complaint-details.png
+│   ├── complaint-form.png
+│   ├── student-complaints.png
+│   ├── student-dashboard.png
+│   ├── student-registration.png
+│   └── student-sign-in.png
 ├── .gitignore
 ├── package.json
 └── README.md
@@ -59,29 +79,29 @@ CampusFix/
 
 ## Requirements
 
-- Node.js 18 or later
-- npm
-- MongoDB (local installation or hosted MongoDB instance)
+- Node.js 18 or later (use a version compatible with the project dependencies).
+- npm.
+- MongoDB local installation or a MongoDB Atlas connection.
 
 ## Installation and Setup
 
 ### 1. Clone the repository
 
 ```bash
-git clone <YOUR_GITHUB_REPOSITORY_URL>
+git clone https://github.com/simran21122/CampusFix.git
 cd CampusFix
 ```
 
-### 2. Backend setup
+### 2. Backend Setup
 
 ```bash
 cd backend
 npm install
 ```
 
-Create a `.env` file using `.env.example` as a reference.
+Create a `.env` file in the backend directory using `.env.example` as a reference.
 
-Configure the following variables with your own values:
+Configure the following environment variables with your own values:
 
 ```env
 PORT=5000
@@ -98,13 +118,15 @@ Provision the administrator account:
 npm run create-admin
 ```
 
-Start the backend:
+Start the backend development server:
 
 ```bash
 npm run dev
 ```
 
-### 3. Frontend setup
+The backend runs on port 5000 by default.
+
+### 3. Frontend Setup
 
 Open another terminal from the project root:
 
@@ -116,11 +138,26 @@ npm run dev
 
 The frontend uses `http://localhost:5000/api` by default. Configure `VITE_API_URL` if the backend is hosted at another address.
 
-## Application Access
+Open the local URL provided by Vite in your browser.
 
-- Students can register through the public registration workflow.
-- Administrators use the dedicated Administrator access workflow.
-- Administrator accounts must be provisioned through the backend script.
+## Application Workflows
+
+### Student Workflow
+
+1. Register using the student registration page.
+2. Sign in using student credentials.
+3. Access the student dashboard.
+4. Submit a complaint with the required information.
+5. View submitted complaints and track their status.
+
+### Administrator Workflow
+
+1. Provision an administrator account through the backend script.
+2. Sign in through the administrator login page.
+3. Access the administrator dashboard.
+4. View complaints submitted by students.
+5. Review complaint details and manage complaint status.
+6. Assign maintenance staff and add administrative remarks where applicable.
 
 ## Data Handling
 
@@ -128,15 +165,23 @@ Complaints created before account ownership was introduced may not have a studen
 
 ## Testing and Validation
 
-The main workflows to verify before submission include:
+The following application workflows were manually tested:
 
 - Student registration and login.
-- Complaint submission and retrieval.
-- Student access restrictions.
+- Complaint submission.
+- Student complaint listing.
 - Administrator authentication.
-- Administrator complaint management.
-- Backend validation and error handling.
+- Administrator complaint viewing.
+- Complaint details and management.
+- Complaint status updates.
 - MongoDB connectivity and persistence.
+
+Additional validation performed:
+
+- Frontend production build completed successfully.
+- Frontend lint command completed successfully.
+
+Automated backend tests are not currently configured.
 
 ## Security Considerations
 
@@ -144,48 +189,132 @@ The main workflows to verify before submission include:
 - Never commit real secrets to GitHub.
 - Use a unique administrator password.
 - Use HTTPS in production.
+- Passwords are hashed using bcrypt.
+- Authentication uses JWT bearer tokens.
 - The current client stores bearer tokens in local storage. An HTTP-only, secure, same-site cookie session may be considered for a stronger production security model.
 
 ## AI-Assisted Development — Code0
 
-This project was developed with the support of the Code0 VS Code extension as part of the Frigga Cloud Labs practical assessment.
+Code0, the VS Code extension, was used during the development and review of CampusFix as part of the Frigga Cloud Labs Software Developer Intern practical assessment.
 
-Document 3–5 genuine development activities here. For each activity, explain:
+### Activity 1: MERN Architecture Review
 
-1. What task you used Code0 to assist with.
-2. What you independently reviewed or tested.
-3. What the final outcome was.
+**Task:** Used Code0 to review the existing CampusFix application architecture without modifying source files.
 
-Do not claim activities that you did not actually perform.
+**What Code0 Assisted With:**
+- Reviewed the React frontend structure, Express routes, controllers, MongoDB models, and authentication middleware.
+- Traced student registration and login workflows.
+- Examined administrator authentication and role-based access control.
+- Analyzed complaint creation, retrieval, updating, and deletion workflows.
+- Identified potential security, maintainability, and testing improvements.
+
+**Independent Verification:**
+- Reviewed the reported implementation details and file paths against the existing project.
+- Examined authentication and authorization workflows.
+- Manually tested the main student and administrator workflows.
+
+**Outcome:** Gained a clearer understanding of the application's architecture, request flow, access-control mechanisms, and potential areas for improvement. No source files were modified during this review.
+
+*Additional Code0 activities will be documented as they are completed and independently verified.*
+
+
+### Activity 2: Backend API and Security Review
+
+**Task:** Used Code0 to conduct a backend API and security review of the CampusFix application without modifying existing source files.
+
+**What Code0 Assisted With:**
+- Reviewed Express server configuration and REST API route organization.
+- Examined request validation and error-handling mechanisms.
+- Analyzed JWT authentication and bcrypt password hashing.
+- Reviewed student and administrator authorization controls.
+- Inspected MongoDB queries, schema validation, and data relationships.
+- Identified potential security and maintainability improvements.
+
+**Independent Verification:**
+- Reviewed the reported backend file paths and implementation details.
+- Compared the findings with the existing authentication middleware, controllers, routes, and database models.
+- Preserved the existing working backend without applying unverified changes.
+
+**Key Findings:**
+- Authentication endpoints could benefit from rate limiting and protection against repeated failed login attempts.
+- CORS configuration should be restricted to trusted frontend origins before production deployment.
+- Startup validation for environment variables such as `JWT_SECRET` and `MONGO_URI` could improve reliability.
+- Additional security headers and audit logging could strengthen production security.
+- Database indexing and centralized request validation could improve maintainability as the application grows.
+
+**Outcome:** Obtained a structured assessment of backend security, API design, authorization, and database operations, along with practical recommendations for future improvements. No source files were modified during this review.
+
+
+### Activity 3: React Frontend Code Quality Review
+
+**Task:** Used Code0 to review the CampusFix React frontend for code quality, maintainability, accessibility, and performance without modifying source files.
+
+**What Code0 Assisted With:**
+- Reviewed React component organization and reusability.
+- Examined Context API usage and authentication state management.
+- Analyzed Axios integration, API error handling, and protected routes.
+- Evaluated form validation and user experience.
+- Reviewed responsive design, semantic HTML, and accessibility.
+- Identified duplicated utilities, modal markup, and potential performance improvements.
+
+**Key Findings:**
+- Several pages contain duplicated UI patterns and utility functions that could become reusable components.
+- Client-side validation and field-level error messages could improve form feedback.
+- Modals could benefit from focus trapping for keyboard accessibility.
+- Complaint filtering and pagination could be optimized as the dataset grows.
+- API navigation, request timeouts, and error handling could be improved incrementally.
+
+**Independent Verification:**
+- Manually tested the student and administrator workflows.
+- Confirmed that the existing frontend production build and lint checks complete successfully.
+- Preserved the existing working application without applying unverified changes.
+
+**Outcome:** Received a structured frontend improvement roadmap covering component reuse, state management, accessibility, API integration, and performance. No source files were modified during this review.
 
 ## Screenshots
 
 ### Student Authentication
+
 ![Student Sign In](screenshots/student-sign-in.png)
+
 ![Student Registration](screenshots/student-registration.png)
 
 ### Student Workspace
+
 ![Student Dashboard](screenshots/student-dashboard.png)
+
 ![Student Complaints](screenshots/student-complaints.png)
+
 ![Complaint Form](screenshots/complaint-form.png)
+
 ![Complaint Category](screenshots/complaint-category.png)
 
 ### Administrator Workspace
+
 ![Admin Sign In](screenshots/admin-sign-in.png)
+
 ![Admin Dashboard](screenshots/admin-dashboard.png)
+
 ![Admin Complaints](screenshots/admin-complaints.png)
+
 ![Complaint Details](screenshots/complaint-details.png)
+
 ![Admin Management Update](screenshots/admin-management-update.png)
 
-## Demo
+## Demo and Repository
+
+**GitHub Repository:**  
+https://github.com/simran21122/CampusFix
 
 **Live Demo:** Pending deployment.
 
-**GitHub Repository:** https://github.com/simran21122/CampusFix
+## Known Limitations and Future Improvements
 
-## Known Limitations
-
-Document any remaining bugs, incomplete functionality, or deployment limitations discovered during testing.
+- Automated backend test coverage is not currently configured.
+- JWT tokens are stored in browser local storage.
+- Production deployment and HTTPS configuration remain to be completed.
+- Additional security improvements, such as authentication rate limiting and stronger session management, can be considered before production use.
+- API documentation and expanded automated testing can be added in future iterations.
 
 ## Author
 
