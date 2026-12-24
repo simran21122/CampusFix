@@ -23,7 +23,7 @@ CampusFix is a MERN-stack campus issue-management application designed to help s
 - Server-side role-based access control.
 - Protected API endpoints using authentication middleware.
 - Public registration creates student accounts only.
-- Administrator accounts are provisioned through an explicit server-side operation.
+- Administrator accounts are provisioned through a server-side script.
 - Students can access only complaints associated with their accounts.
 - Password hashing using bcrypt.
 - JWT-based authentication.
@@ -45,22 +45,72 @@ CampusFix is a MERN-stack campus issue-management application designed to help s
 
 ```text
 CampusFix/
+│
 ├── backend/
 │   ├── config/
+│   │   └── db.js                       # MongoDB connection setup
+│   │
 │   ├── controllers/
+│   │   ├── authController.js           # Authentication and account operations
+│   │   └── complaintController.js      # Complaint business logic
+│   │
 │   ├── middleware/
+│   │   └── auth.js                     # Authentication and authorization
+│   │
 │   ├── models/
+│   │   ├── Complaint.js                # Complaint data model
+│   │   └── User.js                     # User data model
+│   │
 │   ├── routes/
+│   │   ├── authRoutes.js               # Authentication API routes
+│   │   └── complaintRoutes.js          # Complaint API routes
+│   │
 │   ├── scripts/
-│   ├── .env.example
-│   ├── package.json
-│   └── server.js
+│   │   └── createAdmin.js              # Administrator account provisioning
+│   │
+│   ├── .env.example                    # Environment variable template
+│   ├── package.json                    # Backend dependencies and scripts
+│   └── server.js                       # Express server entry point
+│
 ├── frontend/
 │   ├── public/
+│   │   └── campusfix-logo.png          # Application logo
+│   │
 │   ├── src/
-│   ├── package.json
-│   └── vite.config.js
-├── screenshots/
+│   │   ├── assets/                     # Frontend assets
+│   │   │
+│   │   ├── components/
+│   │   │   └── CampusLogo.jsx          # Reusable logo component
+│   │   │
+│   │   ├── context/
+│   │   │   ├── AuthContext.jsx         # Authentication state management
+│   │   │   └── NotificationContext.jsx # Notification state management
+│   │   │
+│   │   ├── pages/
+│   │   │   ├── AuthPage.jsx            # Student and admin authentication
+│   │   │   ├── ComplaintDetails.jsx    # Complaint details view
+│   │   │   ├── ComplaintList.jsx       # Complaint listing and management
+│   │   │   ├── CreateComplaint.jsx     # Complaint submission
+│   │   │   └── Home.jsx                # Dashboard and home page
+│   │   │
+│   │   ├── services/
+│   │   │   └── api.js                  # API client configuration
+│   │   │
+│   │   ├── App.css                     # Application styles
+│   │   ├── App.jsx                     # Main application layout and routes
+│   │   ├── index.css                   # Global styles
+│   │   └── main.jsx                    # React entry point
+│   │
+│   ├── eslint.config.js                # ESLint configuration
+│   ├── index.html                      # HTML entry point
+│   ├── package.json                    # Frontend dependencies and scripts
+│   ├── postcss.config.js               # PostCSS configuration
+│   ├── README.md                       # Frontend documentation
+│   ├── tailwind.config.js              # Tailwind CSS configuration
+│   ├── vercel.json                     # Vercel deployment configuration
+│   └── vite.config.js                  # Vite configuration
+│
+├── screenshots/                        # Application screenshots
 │   ├── admin-complaints.png
 │   ├── admin-dashboard.png
 │   ├── admin-management-update.png
@@ -71,15 +121,16 @@ CampusFix/
 │   ├── student-complaints.png
 │   ├── student-dashboard.png
 │   ├── student-registration.png
-│   └── student-sign-in.png
-├── .gitignore
-├── package.json
-└── README.md
+│   ├── student-sign-in.png
+│
+├── .gitignore                          # Git ignore rules
+├── package.json                        # Root package configuration
+└── README.md                           # Main project documentation
 ```
 
 ## Requirements
 
-- Node.js 18 or later (use a version compatible with the project dependencies).
+- Node.js 18 or later (use a version compatible with project dependencies).
 - npm.
 - MongoDB local installation or a MongoDB Atlas connection.
 
@@ -115,7 +166,7 @@ ADMIN_PASSWORD=your_secure_admin_password
 Provision the administrator account:
 
 ```bash
-npm run create-admin
+node scripts/createAdmin.js
 ```
 
 Start the backend development server:
@@ -181,17 +232,6 @@ Additional validation performed:
 - Frontend production build completed successfully.
 - Frontend lint command completed successfully.
 
-Automated backend tests are not currently configured.
-
-## Security Considerations
-
-- Keep `.env` files and credentials private.
-- Never commit real secrets to GitHub.
-- Use a unique administrator password.
-- Use HTTPS in production.
-- Passwords are hashed using bcrypt.
-- Authentication uses JWT bearer tokens.
-- The current client stores bearer tokens in local storage. An HTTP-only, secure, same-site cookie session may be considered for a stronger production security model.
 
 ## AI-Assisted Development — Code0
 
@@ -215,12 +255,9 @@ Code0, the VS Code extension, was used during the development and review of Camp
 
 **Outcome:** Gained a clearer understanding of the application's architecture, request flow, access-control mechanisms, and potential areas for improvement. No source files were modified during this review.
 
-*Additional Code0 activities will be documented as they are completed and independently verified.*
-
-
 ### Activity 2: Backend API and Security Review
 
-**Task:** Used Code0 to conduct a backend API and security review of the CampusFix application without modifying existing source files.
+**Task:** Used Code0 to conduct a backend API and security review of CampusFix without modifying existing source files.
 
 **What Code0 Assisted With:**
 - Reviewed Express server configuration and REST API route organization.
@@ -232,7 +269,7 @@ Code0, the VS Code extension, was used during the development and review of Camp
 
 **Independent Verification:**
 - Reviewed the reported backend file paths and implementation details.
-- Compared the findings with the existing authentication middleware, controllers, routes, and database models.
+- Compared findings with the existing authentication middleware, controllers, routes, and database models.
 - Preserved the existing working backend without applying unverified changes.
 
 **Key Findings:**
@@ -243,7 +280,6 @@ Code0, the VS Code extension, was used during the development and review of Camp
 - Database indexing and centralized request validation could improve maintainability as the application grows.
 
 **Outcome:** Obtained a structured assessment of backend security, API design, authorization, and database operations, along with practical recommendations for future improvements. No source files were modified during this review.
-
 
 ### Activity 3: React Frontend Code Quality Review
 
@@ -270,6 +306,25 @@ Code0, the VS Code extension, was used during the development and review of Camp
 - Preserved the existing working application without applying unverified changes.
 
 **Outcome:** Received a structured frontend improvement roadmap covering component reuse, state management, accessibility, API integration, and performance. No source files were modified during this review.
+
+### Activity 4: Testing Coverage and End-to-End Workflow Review
+
+**Task:** Used Code0 to review the application's testing coverage and critical user workflows.
+
+**Areas Reviewed:**
+- Student registration and login.
+- Admin authentication and role-based access.
+- Complaint creation, validation, and ownership restrictions.
+- Admin complaint management and status updates.
+- API error handling and invalid input scenarios.
+- MongoDB data consistency and edge cases.
+- Existing automated tests and missing test coverage.
+
+**How Code0 Helped:** Identified potential failure scenarios and suggested test cases for important application workflows.
+
+**Independent Verification:** Reviewed the relevant frontend and backend implementation and confirmed that automated backend and end-to-end tests are not currently configured.
+
+**Outcome:** Received a testing report identifying existing safeguards, potential edge cases, and recommended improvements without modifying application files.
 
 ## Screenshots
 
@@ -309,22 +364,20 @@ https://github.com/simran21122/CampusFix
 **Live Demo:**  
 https://campusfix-seven-xi.vercel.app/
 
-
 ## Demo Credentials
 
 **Admin Login**
-- Email: admin@campusfix.com
-- Password: CampusFixAdmin@2026
+- Email: `admin@campusfix.com`
+- Password: `CampusFixAdmin@2026`
 
 **Student Login**
 - Register a new account using the Student Registration page.
 
 ## Known Limitations
 
-- Automated backend tests are not currently configured.
+- Automated backend and end-to-end tests are not currently configured.
 - JWT tokens are stored in browser local storage.
 - Additional security improvements and automated testing can be considered in future iterations.
-
 
 ## Author
 
