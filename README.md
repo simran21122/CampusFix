@@ -19,15 +19,6 @@ CampusFix is a MERN-stack campus issue-management application designed to help s
 - Add administrative remarks and resolution notes.
 - Access a centralized complaint-management workspace.
 
-### Security and Authorization
-- Server-side role-based access control.
-- Protected API endpoints using authentication middleware.
-- Public registration creates student accounts only.
-- Administrator accounts are provisioned through a server-side script.
-- Students can access only complaints associated with their accounts.
-- Password hashing using bcrypt.
-- JWT-based authentication.
-
 ## Technology Stack
 
 | Layer | Technology |
