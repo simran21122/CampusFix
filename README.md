@@ -226,11 +226,11 @@ Additional validation performed:
 
 ## AI-Assisted Development — Code0
 
-Code0, the VS Code extension, was used during the development and review of CampusFix as part of the Frigga Cloud Labs Software Developer Intern practical assessment.
+Code0, the VS Code extension, was used throughout the development and review of CampusFix to assist with understanding the application architecture, evaluating code quality, reviewing backend APIs, and identifying potential improvements.
 
 ### Activity 1: MERN Architecture Review
 
-**Task:** Used Code0 to review the existing CampusFix application architecture without modifying source files.
+**Task:** Used Code0 to review the existing CampusFix application architecture.
 
 **What Code0 Assisted With:**
 - Reviewed the React frontend structure, Express routes, controllers, MongoDB models, and authentication middleware.
@@ -244,11 +244,11 @@ Code0, the VS Code extension, was used during the development and review of Camp
 - Examined authentication and authorization workflows.
 - Manually tested the main student and administrator workflows.
 
-**Outcome:** Gained a clearer understanding of the application's architecture, request flow, access-control mechanisms, and potential areas for improvement. No source files were modified during this review.
+**Outcome:** Gained a clearer understanding of the application's architecture, request flow, access-control mechanisms, and potential areas for improvement.
 
 ### Activity 2: Backend API and Security Review
 
-**Task:** Used Code0 to conduct a backend API and security review of CampusFix without modifying existing source files.
+**Task:** Used Code0 to conduct a backend API and security review of CampusFix.
 
 **What Code0 Assisted With:**
 - Reviewed Express server configuration and REST API route organization.
@@ -270,11 +270,11 @@ Code0, the VS Code extension, was used during the development and review of Camp
 - Additional security headers and audit logging could strengthen production security.
 - Database indexing and centralized request validation could improve maintainability as the application grows.
 
-**Outcome:** Obtained a structured assessment of backend security, API design, authorization, and database operations, along with practical recommendations for future improvements. No source files were modified during this review.
+**Outcome:** Obtained a structured assessment of backend security, API design, authorization, and database operations, along with practical recommendations for future improvements.
 
 ### Activity 3: React Frontend Code Quality Review
 
-**Task:** Used Code0 to review the CampusFix React frontend for code quality, maintainability, accessibility, and performance without modifying source files.
+**Task:** Used Code0 to review the CampusFix React frontend for code quality, maintainability, accessibility, and performance.
 
 **What Code0 Assisted With:**
 - Reviewed React component organization and reusability.
@@ -296,7 +296,7 @@ Code0, the VS Code extension, was used during the development and review of Camp
 - Confirmed that the existing frontend production build and lint checks complete successfully.
 - Preserved the existing working application without applying unverified changes.
 
-**Outcome:** Received a structured frontend improvement roadmap covering component reuse, state management, accessibility, API integration, and performance. No source files were modified during this review.
+**Outcome:** Received a structured frontend improvement roadmap covering component reuse, state management, accessibility, API integration, and performance.
 
 ### Activity 4: Testing Coverage and End-to-End Workflow Review
 
@@ -315,7 +315,7 @@ Code0, the VS Code extension, was used during the development and review of Camp
 
 **Independent Verification:** Reviewed the relevant frontend and backend implementation and confirmed that automated backend and end-to-end tests are not currently configured.
 
-**Outcome:** Received a testing report identifying existing safeguards, potential edge cases, and recommended improvements without modifying application files.
+**Outcome:** Received a testing report identifying existing safeguards, potential edge cases, and recommended improvements.
 
 ## Screenshots
 
